@@ -80,4 +80,15 @@ public class Base64Test {
 		assertArrayEquals(bytes, decodedCharFastNoSep);
 
 	}
+
+	@Test
+	public void testDecodeLargeInputDoesNotOverflow() {
+		int sLen = 357913944;
+		byte[] encoded = new byte[sLen];
+		Arrays.fill(encoded, (byte) 'A');
+
+		byte[] decoded = Base64.decode(encoded);
+
+		assertEquals((sLen / 4) * 3, decoded.length);
+	}
 }

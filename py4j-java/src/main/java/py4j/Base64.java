@@ -177,7 +177,11 @@ public class Base64 {
 			if (sArr[sOff + i] == '=')
 				pad++;
 
-		int len = ((sLen - sepCnt) * 6 >> 3) - pad;
+		long decodedLen = (((long) (sLen - sepCnt) * 6) >> 3) - pad;
+		if (decodedLen > Integer.MAX_VALUE) {
+			throw new IllegalArgumentException("Decoded length exceeds maximum array size");
+		}
+		int len = (int) decodedLen;
 
 		byte[] dArr = new byte[len]; // Preallocate byte[] of exact length
 
@@ -243,7 +247,11 @@ public class Base64 {
 			if (sArr[i] == '=')
 				pad++;
 
-		int len = ((sLen - sepCnt) * 6 >> 3) - pad;
+		long decodedLen = (((long) (sLen - sepCnt) * 6) >> 3) - pad;
+		if (decodedLen > Integer.MAX_VALUE) {
+			throw new IllegalArgumentException("Decoded length exceeds maximum array size");
+		}
+		int len = (int) decodedLen;
 
 		byte[] dArr = new byte[len]; // Preallocate byte[] of exact length
 
@@ -316,7 +324,11 @@ public class Base64 {
 			if (str.charAt(i) == '=')
 				pad++;
 
-		int len = ((sLen - sepCnt) * 6 >> 3) - pad;
+		long decodedLen = (((long) (sLen - sepCnt) * 6) >> 3) - pad;
+		if (decodedLen > Integer.MAX_VALUE) {
+			throw new IllegalArgumentException("Decoded length exceeds maximum array size");
+		}
+		int len = (int) decodedLen;
 
 		byte[] dArr = new byte[len]; // Preallocate byte[] of exact length
 
@@ -382,8 +394,11 @@ public class Base64 {
 		int cCnt = eIx - sIx + 1; // Content count including possible separators
 		int sepCnt = sLen > 76 ? (sArr[76] == '\r' ? cCnt / 78 : 0) << 1 : 0;
 
-		int len = ((cCnt - sepCnt) * 6 >> 3) - pad; // The number of decoded
-													// bytes
+		long decodedLen = (((long) (cCnt - sepCnt) * 6) >> 3) - pad;
+		if (decodedLen > Integer.MAX_VALUE) {
+			throw new IllegalArgumentException("Decoded length exceeds maximum array size");
+		}
+		int len = (int) decodedLen; // The number of decoded bytes
 		byte[] dArr = new byte[len]; // Preallocate byte[] of exact length
 
 		// Decode all but the last 0 - 2 bytes.
@@ -457,8 +472,11 @@ public class Base64 {
 		int cCnt = eIx - sIx + 1; // Content count including possible separators
 		int sepCnt = sLen > 76 ? (sArr[76] == '\r' ? cCnt / 78 : 0) << 1 : 0;
 
-		int len = ((cCnt - sepCnt) * 6 >> 3) - pad; // The number of decoded
-													// bytes
+		long decodedLen = (((long) (cCnt - sepCnt) * 6) >> 3) - pad;
+		if (decodedLen > Integer.MAX_VALUE) {
+			throw new IllegalArgumentException("Decoded length exceeds maximum array size");
+		}
+		int len = (int) decodedLen; // The number of decoded bytes
 		byte[] dArr = new byte[len]; // Preallocate byte[] of exact length
 
 		// Decode all but the last 0 - 2 bytes.
@@ -532,8 +550,11 @@ public class Base64 {
 		int cCnt = eIx - sIx + 1; // Content count including possible separators
 		int sepCnt = sLen > 76 ? (s.charAt(76) == '\r' ? cCnt / 78 : 0) << 1 : 0;
 
-		int len = ((cCnt - sepCnt) * 6 >> 3) - pad; // The number of decoded
-													// bytes
+		long decodedLen = (((long) (cCnt - sepCnt) * 6) >> 3) - pad;
+		if (decodedLen > Integer.MAX_VALUE) {
+			throw new IllegalArgumentException("Decoded length exceeds maximum array size");
+		}
+		int len = (int) decodedLen; // The number of decoded bytes
 		byte[] dArr = new byte[len]; // Preallocate byte[] of exact length
 
 		// Decode all but the last 0 - 2 bytes.
